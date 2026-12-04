@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Cadastro — Registro Exclusivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       VARIÁVEIS DOS 4 TEMAS VISUAIS
+       ========================================= */
+    :root, [data-theme="dark"] {
+      --bg-base: #0b0f0e;
+      --bg-gradient: radial-gradient(circle at 20% 10%, #192b24 0%, #0b0f0e 55%, #070908 100%);
+      --card-bg: rgba(255, 255, 255, 0.035);
+      --card-border: rgba(212, 184, 134, 0.25);
+      --input-bg: rgba(0, 0, 0, 0.32);
+      --accent: #d4b886;
+      --accent-light: #f0dcb6;
+      --accent-text: #0b0f0e;
+      --text-main: #f5f2eb;
+      --text-muted: #9aa19c;
+      --danger: #e87c7c;
+      --success: #7fd1ae;
+      --select-bg: #121916;
+      --shadow-card: 0 24px 50px rgba(0, 0, 0, 0.45);
+      --glitter-opacity: 0;
+      --vines-opacity: 0;
+    }
+
+    [data-theme="botanical"] {
+      --bg-base: #132119;
+      --bg-gradient: radial-gradient(circle at 80% 15%, #233d2e 0%, #132119 60%, #0c1711 100%);
+      --card-bg: rgba(26, 46, 35, 0.72);
+      --card-border: rgba(152, 201, 163, 0.32);
+      --input-bg: rgba(10, 20, 14, 0.42);
+      --accent: #98c9a3;
+      --accent-light: #d8f3dc;
+      --accent-text: #0e1c14;
+      --text-main: #f1f8f3;
+      --text-muted: #a3bfa9;
+      --danger: #f28b82;
+      --success: #81c995;
+      --select-bg: #16281e;
+      --shadow-card: 0 24px 50px rgba(5, 14, 9, 0.5);
+      --glitter-opacity: 0;
+      --vines-opacity: 1;
+    }
+
+    [data-theme="pastel"] {
+      --bg-base: #fff0f5;
+      --bg-gradient: linear-gradient(135deg, #ffe4ee 0%, #fff5f8 48%, #fce1ec 100%);
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(219, 138, 168, 0.42);
+      --input-bg: rgba(255, 245, 249, 0.9);
+      --accent: #d66892;
+      --accent-light: #9e3b63;
+      --accent-text: #ffffff;
+      --text-main: #4a2535;
+      --text-muted: #8c5d70;
+      --danger: #d9435f;
+      --success: #2e8b67;
+      --select-bg: #fff5f8;
+      --shadow-card: 0 20px 45px rgba(214, 104, 146, 0.16);
+      --glitter-opacity: 1;
+      --vines-opacity: 0;
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f7f5f0;
+      --bg-gradient: radial-gradient(circle at 15% 15%, #ffffff 0%, #f4f1ea 60%, #eae5da 100%);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(168, 134, 84, 0.28);
+      --input-bg: #faf9f6;
+      --accent: #9c7a44;
+      --accent-light: #5c4521;
+      --accent-text: #ffffff;
+      --text-main: #1f1e1b;
+      --text-muted: #6e6a61;
+      --danger: #c93b3b;
+      --success: #257a55;
+      --select-bg: #ffffff;
+      --shadow-card: 0 20px 45px rgba(45, 38, 25, 0.08);
+      --glitter-opacity: 0;
+      --vines-opacity: 0;
+    }
+
+    :root {
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-base);
+      background-image: var(--bg-gradient);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      padding: 2rem 1.25rem 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    /* =========================================
+       DECORAÇÃO: VINHAS NOS CANTOS (TEMA VERDE)
+       ========================================= */
+    .corner-vine {
+      position: fixed;
+      width: 230px;
+      height: 230px;
+      pointer-events: none;
+      opacity: var(--vines-opacity);
+      transition: opacity 0.5s ease;
+      z-index: 0;
+    }
+
+    .vine-top-left {
+      top: -10px;
+      left: -10px;
+    }
+
+    .vine-bottom-right {
+      bottom: -10px;
+      right: -10px;
+      transform: rotate(180deg);
+    }
+
+    /* =========================================
+       DECORAÇÃO: GLITTER (TEMA ROSA PASTEL)
+       ========================================= */
+    .glitter-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: var(--glitter-opacity);
+      transition: opacity 0.5s ease;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, #ffffff 90%, transparent),
+        radial-gradient(2.5px 2.5px at 28% 42%, #ff9ec4 90%, transparent),
+        radial-gradient(2px 2px at 45% 14%, #ffffff 90%, transparent),
+        radial-gradient(3px 3px at 68% 26%, #ffd1e3 90%, transparent),
+        radial-gradient(2px 2px at 84% 19%, #ffffff 90%, transparent),
+        radial-gradient(2.5px 2.5px at 18% 76%, #ff85b3 90%, transparent),
+        radial-gradient(2px 2px at 54% 82%, #ffffff 90%, transparent),
+        radial-gradient(3px 3px at 78% 72%, #ffb3d1 90%, transparent),
+        radial-gradient(2px 2px at 91% 55%, #ffffff 90%, transparent);
+      background-size: 380px 380px;
+      animation: shimmer 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes shimmer {
+      0% { filter: brightness(0.95); transform: scale(1); }
+      100% { filter: brightness(1.25); transform: scale(1.01); }
+    }
+
+    [data-theme="pastel"] .form-card {
+      box-shadow: 0 20px 45px rgba(214, 104, 146, 0.18), inset 0 0 24px rgba(255, 255, 255, 0.85);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Seletor de Temas */
+    .theme-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .theme-btn {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 0.45rem 0.95rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.25s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .theme-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Cabeçalho */
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-light);
+      border: 1px solid var(--card-border);
+      padding: 0.3rem 0.95rem;
+      border-radius: 50px;
+      margin-bottom: 0.85rem;
+      background: var(--card-bg);
+    }
+
+    header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 5vw, 3.3rem);
+      font-weight: 700;
+      color: var(--accent-light);
+      line-height: 1.1;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.45rem;
+    }
+
+    /* Cartão Principal do Formulário */
+    .form-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 2.2rem 2rem;
+      box-shadow: var(--shadow-card);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .edit-mode-bar {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(212, 184, 134, 0.14);
+      border: 1px solid var(--accent);
+      color: var(--accent-light);
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 1.4rem;
+      font-size: 0.86rem;
+    }
+
+    .edit-mode-bar button {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent-light);
+      padding: 0.25rem 0.7rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      color: var(--accent-light);
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 0.45rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-label span {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.9rem;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    /* Bloco condicional animado */
+    .conditional-box {
+      display: none;
+      grid-column: 1 / -1;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.1rem;
+      border-radius: 0 12px 12px 0;
+      animation: slideDown 0.28s ease;
+    }
+
+    .conditional-box.visible {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge-req {
+      font-size: 0.7rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-opt {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 0.82rem 1rem;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(212, 184, 134, 0.16);
+    }
+
+    select option {
+      background: var(--select-bg);
+      color: var(--text-main);
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    /* Erros */
+    .field.error input,
+    .field.error select,
+    .conditional-box.error input {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(232, 124, 124, 0.16);
+    }
+
+    .error-msg {
+      font-size: 0.76rem;
+      color: var(--danger);
+      display: none;
+    }
+
+    .field.error .error-msg,
+    .conditional-box.error .error-msg {
+      display: block;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      margin-bottom: 1.6rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Botões */
+    .actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-submit {
+      flex: 1;
+      min-width: 200px;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      padding: 0.95rem 1.8rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.96rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-clear {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
+      padding: 0.95rem 1.4rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-clear:hover {
+      color: var(--text-main);
+      border-color: var(--accent);
+    }
+
+    .success-banner {
+      display: none;
+      margin-top: 1.4rem;
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+      background: rgba(127, 209, 174, 0.14);
+      border: 1px solid var(--success);
+      color: var(--success);
+      font-size: 0.92rem;
+    }
+
+    /* Lista de Cadastros */
+    .records-section {
+      margin-top: 2.6rem;
+    }
+
+    .records-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .records-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      color: var(--accent-light);
+    }
+
+    .records-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .record-item {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .record-item:hover {
+      border-color: var(--accent);
+    }
+
+    .record-info h3 {
+      font-size: 1.06rem;
+      color: var(--text-main);
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .record-badge {
+      font-size: 0.72rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 50px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .record-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .record-bio {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      opacity: 0.88;
+      font-style: italic;
+    }
+
+    .record-actions {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .btn-icon {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 0.38rem 0.65rem;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-icon.edit:hover {
+      color: var(--accent-light);
+      border-color: var(--accent);
+    }
+
+    .btn-icon.remove:hover {
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    @media (max-width: 620px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 1.6rem 1.25rem; }
+      .corner-vine { width: 150px; height: 150px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Camada de Glitter (aparece no tema Rosa Pastel) -->
+  <div class="glitter-layer"></div>
+
+  <!-- Vinhas nos cantos (aparecem no tema Verde Botânico) -->
+  <svg class="corner-vine vine-top-left" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-5 190 C 30 140, 45 95, 95 65 C 135 40, 175 30, 210 -5" stroke="#7fb08c" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+    <path d="M15 215 C 55 170, 90 130, 135 110 C 170 95, 195 65, 220 35" stroke="#98c9a3" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+    <!-- Folhas -->
+    <path d="M48 128 C 30 118, 25 98, 42 94 C 52 104, 52 118, 48 128 Z" fill="#98c9a3" opacity="0.75"/>
+    <path d="M72 95 C 88 85, 102 95, 94 108 C 82 110, 74 102, 72 95 Z" fill="#7fb08c" opacity="0.8"/>
+    <path d="M112 58 C 98 42, 105 24, 120 28 C 126 40, 120 50, 112 58 Z" fill="#b7e4c7" opacity="0.7"/>
+    <path d="M148 40 C 165 36, 175 48, 165 58 C 154 58, 148 48, 148 40 Z" fill="#98c9a3" opacity="0.75"/>
+    <path d="M88 145 C 105 138, 118 148, 108 160 C 96 160, 90 152, 88 145 Z" fill="#7fb08c" opacity="0.65"/>
+    <path d="M142 106 C 134 88, 145 75, 158 82 C 160 94, 150 102, 142 106 Z" fill="#b7e4c7" opacity="0.65"/>
+  </svg>
+
+  <svg class="corner-vine vine-bottom-right" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-5 190 C 30 140, 45 95, 95 65 C 135 40, 175 30, 210 -5" stroke="#7fb08c" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+    <path d="M15 215 C 55 170, 90 130, 135 110 C 170 95, 195 65, 220 35" stroke="#98c9a3" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+    <path d="M48 128 C 30 118, 25 98, 42 94 C 52 104, 52 118, 48 128 Z" fill="#98c9a3" opacity="0.75"/>
+    <path d="M72 95 C 88 85, 102 95, 94 108 C 82 110, 74 102, 72 95 Z" fill="#7fb08c" opacity="0.8"/>
+    <path d="M112 58 C 98 42, 105 24, 120 28 C 126 40, 120 50, 112 58 Z" fill="#b7e4c7" opacity="0.7"/>
+    <path d="M148 40 C 165 36, 175 48, 165 58 C 154 58, 148 48, 148 40 Z" fill="#98c9a3" opacity="0.75"/>
+    <path d="M88 145 C 105 138, 118 148, 108 160 C 96 160, 90 152, 88 145 Z" fill="#7fb08c" opacity="0.65"/>
+    <path d="M142 106 C 134 88, 145 75, 158 82 C 160 94, 150 102, 142 106 Z" fill="#b7e4c7" opacity="0.65"/>
+  </svg>
+
+  <div class="container">
+    <!-- Barra de Escolha de Tema -->
+    <nav class="theme-bar" aria-label="Escolha de tema visual">
+      <button type="button" class="theme-btn active" data-set-theme="dark">
+        <span class="dot" style="background: #d4b886;"></span> Escuro & Dourado
+      </button>
+      <button type="button" class="theme-btn" data-set-theme="botanical">
+        <span class="dot" style="background: #7fb08c;"></span> Verde & Vinhas
+      </button>
+      <button type="button" class="theme-btn" data-set-theme="pastel">
+        <span class="dot" style="background: #ff9ec4;"></span> Rosa Pastel & Glitter
+      </button>
+      <button type="button" class="theme-btn" data-set-theme="light">
+        <span class="dot" style="background: #f5f2eb; border: 1px solid #9c7a44;"></span> Claro & Moderno
+      </button>
+    </nav>
+
+    <header>
+      <span class="eyebrow">Formulário Oficial</span>
+      <h1>Cadastro de Membro</h1>
+      <p>Preencha os campos abaixo para registrar ou atualizar suas informações.</p>
+    </header>
+
+    <main class="form-card">
+      <!-- Aviso quando estiver editando um cadastro -->
+      <div class="edit-mode-bar" id="editModeBar">
+        <span>✎ <strong>Modo de Edição:</strong> Alterando ficha selecionada</span>
+        <button type="button" id="cancelEditBtn">Cancelar edição</button>
+      </div>
+
+      <form id="cadastroForm" novalidate>
+        <div class="section-label">
+          Dados Essenciais
+          <span>* Campos obrigatórios</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field full-width" id="field-nome">
+            <label for="nome">
+              Nome Completo
+              <span class="badge-req">* Obrigatório</span>
+            </label>
+            <input type="text" id="nome" placeholder="Ex: Mariana Oliveira Santos" required />
+            <span class="error-msg">Por favor, informe seu nome completo.</span>
+          </div>
+
+          <div class="field" id="field-nascimento">
+            <label for="nascimento">
+              Data de Nascimento
+              <span class="badge-req">* Obrigatório</span>
+            </label>
+            <input type="date" id="nascimento" required />
+            <span class="error-msg">Selecione uma data de nascimento válida.</span>
+          </div>
+
+          <div class="field" id="field-email">
+            <label for="email">
+              E-mail
+              <span class="badge-req">* Obrigatório</span>
+            </label>
+            <input type="email" id="email" placeholder="voce@exemplo.com" required />
+            <span class="error-msg">Digite um endereço de e-mail válido.</span>
+          </div>
+
+          <div class="field full-width" id="field-perfil">
+            <label for="perfil">
+              Categoria / Área de Interesse
+              <span class="badge-req">* Obrigatório</span>
+            </label>
+            <select id="perfil" required>
+              <option value="">Selecione uma opção...</option>
+              <option value="Estudante">Estudante</option>
+              <option value="Desenvolvedor(a) / Tecnologia">Desenvolvedor(a) / Tecnologia</option>
+              <option value="Design & Artes">Design & Artes</option>
+              <option value="Outro">Outro</option>
+            </select>
+            <span class="error-msg">Escolha uma categoria para continuar.</span>
+          </div>
+
+          <!-- CAMPO CONDICIONAL 1: Aparece se escolher "Estudante" -->
+          <div class="field conditional-box" id="cond-estudante">
+            <label for="curso">
+              Escola / Faculdade e Série ou Curso
+              <span class="badge-req">* Obrigatório para Estudante</span>
+            </label>
+            <input type="text" id="curso" placeholder="Ex: 3º Ano do Ensino Médio / Ciência da Computação" />
+            <span class="error-msg">Informe seu curso ou série.</span>
+          </div>
+
+          <!-- CAMPO CONDICIONAL 2: Aparece se escolher "Tecnologia" -->
+          <div class="field conditional-box" id="cond-tech">
+            <label for="stack">
+              Linguagem ou Área Favorita
+              <span class="badge-opt">Condicional (Opcional)</span>
+            </label>
+            <input type="text" id="stack" placeholder="Ex: HTML, CSS, JavaScript, Python..." />
+          </div>
+
+          <!-- CAMPO CONDICIONAL 3: Aparece se escolher "Outro" -->
+          <div class="field conditional-box" id="cond-outro">
+            <label for="outroPerfil">
+              Qual é a sua área?
+              <span class="badge-req">* Obrigatório ao selecionar Outro</span>
+            </label>
+            <input type="text" id="outroPerfil" placeholder="Descreva sua área de atuação..." />
+            <span class="error-msg">Por favor, especifique sua área.</span>
+          </div>
+        </div>
+
+        <div class="section-label">
+          Informações Complementares
+          <span>Preenchimento opcional</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="telefone">
+              Telefone / WhatsApp
+              <span class="badge-opt">Opcional</span>
+            </label>
+            <input type="tel" id="telefone" placeholder="(00) 90000-0000" />
+          </div>
+
+          <div class="field">
+            <label for="cidade">
+              Cidade / Estado
+              <span class="badge-opt">Opcional</span>
+            </label>
+            <input type="text" id="cidade" placeholder="Ex: Teresina - PI" />
+          </div>
+
+          <div class="field full-width">
+            <label for="observacoes">
+              Sobre você ou observações
+              <span class="badge-opt">Opcional</span>
+            </label>
+            <textarea id="observacoes" placeholder="Escreva alguma informação adicional, hobby ou recado..."></textarea>
+          </div>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="termos" required />
+          <label for="termos">Confirmo que as informações preenchidas acima são verdadeiras. <strong style="color: var(--accent);">*</strong></label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-submit" id="submitBtn">Concluir Cadastro</button>
+          <button type="button" class="btn-clear" id="btnLimpar">Limpar Campos</button>
+        </div>
+
+        <div class="success-banner" id="successBanner"></div>
+      </form>
+    </main>
+
+    <!-- Lista de Cadastros -->
+    <section class="records-section" id="recordsSection" style="display: none;">
+      <div class="records-header">
+        <h2>Cadastros Registrados (<span id="countRecords">0</span>)</h2>
+      </div>
+      <div class="records-list" id="recordsList"></div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'portal_cadastros_v2';
+    const THEME_KEY = 'portal_tema_v1';
+
+    const form = document.getElementById('cadastroForm');
+    const perfilSelect = document.getElementById('perfil');
+    const submitBtn = document.getElementById('submitBtn');
+    const editModeBar = document.getElementById('editModeBar');
+    const cancelEditBtn = document.getElementById('cancelEditBtn');
+    const successBanner = document.getElementById('successBanner');
+    const recordsSection = document.getElementById('recordsSection');
+    const recordsList = document.getElementById('recordsList');
+    const countRecords = document.getElementById('countRecords');
+    const btnLimpar = document.getElementById('btnLimpar');
+
+    let cadastros = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    let editIndex = null;
+
+    /* =========================================
+       TROCA DE TEMAS VISUAIS
+       ========================================= */
+    const themeButtons = document.querySelectorAll('.theme-btn');
+
+    function aplicarTema(tema) {
+      document.documentElement.setAttribute('data-theme', tema);
+      localStorage.setItem(THEME_KEY, tema);
+      themeButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === tema);
+      });
+    }
+
+    themeButtons.forEach(btn => {
+      btn.addEventListener('click', () => aplicarTema(btn.dataset.setTheme));
+    });
+
+    const temaSalvo = localStorage.getItem(THEME_KEY);
+    if (temaSalvo) aplicarTema(temaSalvo);
+
+    /* =========================================
+       CAMPOS CONDICIONAIS
+       ========================================= */
+    const condEstudante = document.getElementById('cond-estudante');
+    const condTech = document.getElementById('cond-tech');
+    const condOutro = document.getElementById('cond-outro');
+
+    function atualizarCamposCondicionais() {
+      const valor = perfilSelect.value;
+      condEstudante.classList.toggle('visible', valor === 'Estudante');
+      condTech.classList.toggle('visible', valor === 'Desenvolvedor(a) / Tecnologia');
+      condOutro.classList.toggle('visible', valor === 'Outro');
+    }
+
+    perfilSelect.addEventListener('change', atualizarCamposCondicionais);
+
+    /* =========================================
+       VALIDAÇÃO E SALVAMENTO
+       ========================================= */
+    function formatarDataBR(isoDate) {
+      if (!isoDate) return '';
+      const [ano, mes, dia] = isoDate.split('-');
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    function validarCampos() {
+      let valido = true;
+
+      const nome = document.getElementById('nome');
+      const nascimento = document.getElementById('nascimento');
+      const email = document.getElementById('email');
+      const perfil = perfilSelect.value;
+      const termos = document.getElementById('termos');
+
+      // Nome
+      const fNome = document.getElementById('field-nome');
+      if (nome.value.trim().length < 3) {
+        fNome.classList.add('error');
+        valido = false;
+      } else {
+        fNome.classList.remove('error');
+      }
+
+      // Data
+      const fNasc = document.getElementById('field-nascimento');
+      if (!nascimento.value) {
+        fNasc.classList.add('error');
+        valido = false;
+      } else {
+        fNasc.classList.remove('error');
+      }
+
+      // Email
+      const fEmail = document.getElementById('field-email');
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email.value.trim())) {
+        fEmail.classList.add('error');
+        valido = false;
+      } else {
+        fEmail.classList.remove('error');
+      }
+
+      // Perfil
+      const fPerfil = document.getElementById('field-perfil');
+      if (!perfil) {
+        fPerfil.classList.add('error');
+        valido = false;
+      } else {
+        fPerfil.classList.remove('error');
+      }
+
+      // Validação dos campos condicionais obrigatórios
+      const curso = document.getElementById('curso');
+      if (perfil === 'Estudante' && curso.value.trim().length < 2) {
+        condEstudante.classList.add('error');
+        valido = false;
+      } else {
+        condEstudante.classList.remove('error');
+      }
+
+      const outroPerfil = document.getElementById('outroPerfil');
+      if (perfil === 'Outro' && outroPerfil.value.trim().length < 2) {
+        condOutro.classList.add('error');
+        valido = false;
+      } else {
+        condOutro.classList.remove('error');
+      }
+
+      if (!termos.checked) {
+        alert('Por favor, marque a caixa de confirmação antes de salvar.');
+        valido = false;
+      }
+
+      return valido;
+    }
+
+    function sairModoEdicao() {
+      editIndex = null;
+      editModeBar.style.display = 'none';
+      submitBtn.textContent = 'Concluir Cadastro';
+      form.reset();
+      atualizarCamposCondicionais();
+      document.querySelectorAll('.field, .conditional-box').forEach(el => el.classList.remove('error'));
+    }
+
+    cancelEditBtn.addEventListener('click', sairModoEdicao);
+    btnLimpar.addEventListener('click', sairModoEdicao);
+
+    function editarCadastro(index) {
+      const item = cadastros[index];
+      editIndex = index;
+
+      document.getElementById('nome').value = item.nome;
+      document.getElementById('nascimento').value = item.nascimento;
+      document.getElementById('email').value = item.email;
+      perfilSelect.value = item.perfil;
+
+      atualizarCamposCondicionais();
+
+      document.getElementById('curso').value = item.curso || '';
+      document.getElementById('stack').value = item.stack || '';
+      document.getElementById('outroPerfil').value = item.outroPerfil || '';
+      document.getElementById('telefone').value = item.telefone || '';
+      document.getElementById('cidade').value = item.cidade || '';
+      document.getElementById('observacoes').value = item.observacoes || '';
+      document.getElementById('termos').checked = true;
+
+      editModeBar.style.display = 'flex';
+      submitBtn.textContent = 'Salvar Alterações';
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function removerCadastro(index) {
+      if (confirm('Deseja remover este cadastro?')) {
+        if (editIndex === index) sairModoEdicao();
+        cadastros.splice(index, 1);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cadastros));
+        renderizarCadastros();
+      }
+    }
+
+    function renderizarCadastros() {
+      if (cadastros.length === 0) {
+        recordsSection.style.display = 'none';
+        return;
+      }
+
+      recordsSection.style.display = 'block';
+      countRecords.textContent = cadastros.length;
+      recordsList.innerHTML = '';
+
+      cadastros.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'record-item';
+
+        // Detalhe condicional para exibir na ficha
+        let detalheCondicional = '';
+        if (item.perfil === 'Estudante' && item.curso) {
+          detalheCondicional = `🎓 ${item.curso}`;
+        } else if (item.perfil === 'Desenvolvedor(a) / Tecnologia' && item.stack) {
+          detalheCondicional = `💻 ${item.stack}`;
+        } else if (item.perfil === 'Outro' && item.outroPerfil) {
+          detalheCondicional = `✦ ${item.outroPerfil}`;
+        }
+
+        const extras = [
+          detalheCondicional,
+          item.telefone ? `📞 ${item.telefone}` : '',
+          item.cidade ? `📍 ${item.cidade}` : ''
+        ].filter(Boolean).join(' • ');
+
+        div.innerHTML = `
+          <div class="record-info">
+            <h3>
+              ${escapeHtml(item.nome)}
+              <span class="record-badge">${escapeHtml(item.perfil)}</span>
+            </h3>
+            <div class="record-meta">
+              <strong>Nascimento:</strong> ${formatarDataBR(item.nascimento)} &nbsp;|&nbsp;
+              <strong>E-mail:</strong> ${escapeHtml(item.email)}
+              ${extras ? `<br>${escapeHtml(extras)}` : ''}
+            </div>
+            ${item.observacoes ? `<div class="record-bio">"${escapeHtml(item.observacoes)}"</div>` : ''}
+          </div>
+          <div class="record-actions">
+            <button type="button" class="btn-icon edit" title="Editar cadastro" onclick="editarCadastro(${index})">✎ Editar</button>
+            <button type="button" class="btn-icon remove" title="Remover cadastro" onclick="removerCadastro(${index})">✕</button>
+          </div>
+        `;
+        recordsList.appendChild(div);
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validarCampos()) return;
+
+      const perfil = perfilSelect.value;
+
+      const dadosCadastro = {
+        nome: document.getElementById('nome').value.trim(),
+        nascimento: document.getElementById('nascimento').value,
+        email: document.getElementById('email').value.trim(),
+        perfil,
+        curso: perfil === 'Estudante' ? document.getElementById('curso').value.trim() : '',
+        stack: perfil === 'Desenvolvedor(a) / Tecnologia' ? document.getElementById('stack').value.trim() : '',
+        outroPerfil: perfil === 'Outro' ? document.getElementById('outroPerfil').value.trim() : '',
+        telefone: document.getElementById('telefone').value.trim(),
+        cidade: document.getElementById('cidade').value.trim(),
+        observacoes: document.getElementById('observacoes').value.trim()
+      };
+
+      if (editIndex !== null) {
+        cadastros[editIndex] = dadosCadastro;
+        successBanner.innerHTML = '✦ <strong>Alterações salvas com sucesso!</strong> A ficha foi atualizada.';
+      } else {
+        cadastros.unshift(dadosCadastro);
+        successBanner.innerHTML = '✦ <strong>Cadastro realizado com sucesso!</strong> A ficha foi registrada abaixo.';
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cadastros));
+      sairModoEdicao();
+      renderizarCadastros();
+
+      successBanner.style.display = 'block';
+      setTimeout(() => {
+        successBanner.style.display = 'none';
+      }, 4500);
+    });
+
+    renderizarCadastros();
+  </script>
+</body>
+</html>
