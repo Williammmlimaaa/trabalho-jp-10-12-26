@@ -1,45 +1,45 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="dark-green">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal de Cadastro — Registro Exclusivo</title>
+  <title>IntelliSense Tech — Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     /* =========================================
-       VARIÁVEIS DOS 4 TEMAS VISUAIS
+       5 TEMAS VISUAIS
        ========================================= */
-    :root, [data-theme="dark"] {
-      --bg-base: #0b0f0e;
-      --bg-gradient: radial-gradient(circle at 20% 10%, #192b24 0%, #0b0f0e 55%, #070908 100%);
-      --card-bg: rgba(255, 255, 255, 0.035);
-      --card-border: rgba(212, 184, 134, 0.25);
+    :root, [data-theme="dark-green"] {
+      --bg-base: #0b1410;
+      --bg-gradient: radial-gradient(circle at 20% 10%, #172e24 0%, #0b1410 58%, #070d0a 100%);
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(166, 212, 186, 0.25);
       --input-bg: rgba(0, 0, 0, 0.32);
-      --accent: #d4b886;
-      --accent-light: #f0dcb6;
-      --accent-text: #0b0f0e;
-      --text-main: #f5f2eb;
-      --text-muted: #9aa19c;
+      --accent: #7ec49b;
+      --accent-light: #d7f2e2;
+      --accent-text: #09130e;
+      --text-main: #f3f7f5;
+      --text-muted: #98aea2;
       --danger: #e87c7c;
       --success: #7fd1ae;
-      --select-bg: #121916;
+      --select-bg: #11211a;
       --shadow-card: 0 24px 50px rgba(0, 0, 0, 0.45);
       --glitter-opacity: 0;
       --vines-opacity: 0;
     }
 
-    [data-theme="botanical"] {
-      --bg-base: #132119;
-      --bg-gradient: radial-gradient(circle at 80% 15%, #233d2e 0%, #132119 60%, #0c1711 100%);
-      --card-bg: rgba(26, 46, 35, 0.72);
-      --card-border: rgba(152, 201, 163, 0.32);
-      --input-bg: rgba(10, 20, 14, 0.42);
+    [data-theme="vines-green"] {
+      --bg-base: #122118;
+      --bg-gradient: radial-gradient(circle at 80% 15%, #223d2d 0%, #122118 62%, #0b1610 100%);
+      --card-bg: rgba(25, 45, 34, 0.76);
+      --card-border: rgba(152, 201, 163, 0.34);
+      --input-bg: rgba(9, 19, 13, 0.44);
       --accent: #98c9a3;
-      --accent-light: #d8f3dc;
-      --accent-text: #0e1c14;
+      --accent-light: #dcf4e2;
+      --accent-text: #0d1b13;
       --text-main: #f1f8f3;
       --text-muted: #a3bfa9;
       --danger: #f28b82;
@@ -50,12 +50,12 @@
       --vines-opacity: 1;
     }
 
-    [data-theme="pastel"] {
-      --bg-base: #fff0f5;
-      --bg-gradient: linear-gradient(135deg, #ffe4ee 0%, #fff5f8 48%, #fce1ec 100%);
-      --card-bg: rgba(255, 255, 255, 0.78);
+    [data-theme="pink"] {
+      --bg-base: #fff0f6;
+      --bg-gradient: linear-gradient(135deg, #ffe2ee 0%, #fff5f9 50%, #fce0ec 100%);
+      --card-bg: rgba(255, 255, 255, 0.8);
       --card-border: rgba(219, 138, 168, 0.42);
-      --input-bg: rgba(255, 245, 249, 0.9);
+      --input-bg: rgba(255, 245, 249, 0.92);
       --accent: #d66892;
       --accent-light: #9e3b63;
       --accent-text: #ffffff;
@@ -64,7 +64,7 @@
       --danger: #d9435f;
       --success: #2e8b67;
       --select-bg: #fff5f8;
-      --shadow-card: 0 20px 45px rgba(214, 104, 146, 0.16);
+      --shadow-card: 0 20px 45px rgba(214, 104, 146, 0.18);
       --glitter-opacity: 1;
       --vines-opacity: 0;
     }
@@ -72,7 +72,7 @@
     [data-theme="light"] {
       --bg-base: #f7f5f0;
       --bg-gradient: radial-gradient(circle at 15% 15%, #ffffff 0%, #f4f1ea 60%, #eae5da 100%);
-      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-bg: rgba(255, 255, 255, 0.9);
       --card-border: rgba(168, 134, 84, 0.28);
       --input-bg: #faf9f6;
       --accent: #9c7a44;
@@ -84,6 +84,25 @@
       --success: #257a55;
       --select-bg: #ffffff;
       --shadow-card: 0 20px 45px rgba(45, 38, 25, 0.08);
+      --glitter-opacity: 0;
+      --vines-opacity: 0;
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #0c0d10;
+      --bg-gradient: radial-gradient(circle at 20% 12%, #1d2029 0%, #0c0d10 60%, #07080a 100%);
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(212, 184, 134, 0.24);
+      --input-bg: rgba(0, 0, 0, 0.35);
+      --accent: #d4b886;
+      --accent-light: #f0dcb6;
+      --accent-text: #0c0d10;
+      --text-main: #f4f3ef;
+      --text-muted: #9b9ea8;
+      --danger: #e87c7c;
+      --success: #7fd1ae;
+      --select-bg: #15171e;
+      --shadow-card: 0 24px 50px rgba(0, 0, 0, 0.55);
       --glitter-opacity: 0;
       --vines-opacity: 0;
     }
@@ -105,17 +124,17 @@
       background-image: var(--bg-gradient);
       color: var(--text-main);
       font-family: var(--font-body);
-      padding: 2rem 1.25rem 4rem;
+      padding: 1.8rem 1.25rem 4rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       position: relative;
       overflow-x: hidden;
-      transition: background 0.4s ease, color 0.3s ease;
+      transition: background 0.35s ease, color 0.3s ease;
     }
 
     /* =========================================
-       DECORAÇÃO: VINHAS NOS CANTOS (TEMA VERDE)
+       DECORAÇÕES: VINHAS E GLITTER
        ========================================= */
     .corner-vine {
       position: fixed;
@@ -123,7 +142,7 @@
       height: 230px;
       pointer-events: none;
       opacity: var(--vines-opacity);
-      transition: opacity 0.5s ease;
+      transition: opacity 0.45s ease;
       z-index: 0;
     }
 
@@ -138,15 +157,12 @@
       transform: rotate(180deg);
     }
 
-    /* =========================================
-       DECORAÇÃO: GLITTER (TEMA ROSA PASTEL)
-       ========================================= */
     .glitter-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
       opacity: var(--glitter-opacity);
-      transition: opacity 0.5s ease;
+      transition: opacity 0.45s ease;
       z-index: 0;
       background-image:
         radial-gradient(2px 2px at 12% 18%, #ffffff 90%, transparent),
@@ -167,24 +183,27 @@
       100% { filter: brightness(1.25); transform: scale(1.01); }
     }
 
-    [data-theme="pastel"] .form-card {
-      box-shadow: 0 20px 45px rgba(214, 104, 146, 0.18), inset 0 0 24px rgba(255, 255, 255, 0.85);
-    }
-
     .container {
       width: 100%;
-      max-width: 780px;
+      max-width: 800px;
       position: relative;
       z-index: 1;
     }
 
-    /* Seletor de Temas */
+    /* Barra Superior: Temas + Navegação */
+    .top-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.8rem;
+    }
+
     .theme-bar {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-bottom: 1.8rem;
+      gap: 0.5rem;
     }
 
     .theme-btn {
@@ -192,20 +211,19 @@
       backdrop-filter: blur(10px);
       border: 1px solid var(--card-border);
       color: var(--text-main);
-      padding: 0.45rem 0.95rem;
+      padding: 0.42rem 0.9rem;
       border-radius: 50px;
       font-family: var(--font-body);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
 
     .theme-btn:hover {
-      transform: translateY(-1px);
       border-color: var(--accent);
     }
 
@@ -223,40 +241,139 @@
       display: inline-block;
     }
 
-    /* Cabeçalho */
-    header {
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 0.45rem 1rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--card-bg);
+      color: var(--accent-light);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Seções / Páginas */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Página Inicial */
+    .home-hero {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 3rem 2rem;
       text-align: center;
-      margin-bottom: 2rem;
+      box-shadow: var(--shadow-card);
     }
 
     .eyebrow {
       display: inline-block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.16em;
       color: var(--accent-light);
       border: 1px solid var(--card-border);
-      padding: 0.3rem 0.95rem;
+      padding: 0.3rem 0.9rem;
       border-radius: 50px;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
       background: var(--card-bg);
     }
 
-    header h1 {
+    .home-hero h1, .page-header h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.3rem, 5vw, 3.3rem);
+      font-size: clamp(2.3rem, 5vw, 3.4rem);
       font-weight: 700;
       color: var(--accent-light);
       line-height: 1.1;
     }
 
-    header p {
+    .home-hero p, .page-header p {
       color: var(--text-muted);
       font-size: 0.95rem;
-      margin-top: 0.45rem;
+      margin-top: 0.6rem;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    /* Cartão Principal do Formulário */
+    .home-buttons {
+      margin-top: 2.2rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-main {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      padding: 0.95rem 2rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--accent);
+      padding: 0.95rem 2rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    /* Cartão Principal */
     .form-card {
       background: var(--card-bg);
       backdrop-filter: blur(16px);
@@ -265,7 +382,6 @@
       border-radius: 22px;
       padding: 2.2rem 2rem;
       box-shadow: var(--shadow-card);
-      transition: background 0.35s ease, border-color 0.35s ease;
     }
 
     .edit-mode-bar {
@@ -328,7 +444,6 @@
       gap: 0.45rem;
     }
 
-    /* Bloco condicional animado */
     .conditional-box {
       display: none;
       grid-column: 1 / -1;
@@ -336,7 +451,7 @@
       border-left: 3px solid var(--accent);
       padding: 1rem 1.1rem;
       border-radius: 0 12px 12px 0;
-      animation: slideDown 0.28s ease;
+      animation: slideDown 0.25s ease;
     }
 
     .conditional-box.visible {
@@ -363,7 +478,6 @@
       font-size: 0.7rem;
       color: var(--accent);
       font-weight: 600;
-      letter-spacing: 0.04em;
     }
 
     .badge-opt {
@@ -382,7 +496,7 @@
       font-family: var(--font-body);
       font-size: 0.93rem;
       outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     input::placeholder, textarea::placeholder {
@@ -392,7 +506,7 @@
 
     input:focus, select:focus, textarea:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(212, 184, 134, 0.16);
+      box-shadow: 0 0 0 3px rgba(152, 201, 163, 0.16);
     }
 
     select option {
@@ -405,7 +519,6 @@
       resize: vertical;
     }
 
-    /* Erros */
     .field.error input,
     .field.error select,
     .conditional-box.error input {
@@ -441,7 +554,6 @@
       cursor: pointer;
     }
 
-    /* Botões */
     .actions {
       display: flex;
       gap: 1rem;
@@ -459,9 +571,7 @@
       font-family: var(--font-body);
       font-weight: 600;
       font-size: 0.96rem;
-      letter-spacing: 0.03em;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
       transition: transform 0.2s ease, filter 0.2s ease;
     }
 
@@ -479,7 +589,6 @@
       font-family: var(--font-body);
       font-size: 0.9rem;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .btn-clear:hover {
@@ -498,9 +607,9 @@
       font-size: 0.92rem;
     }
 
-    /* Lista de Cadastros */
+    /* Lista de Cadastros Ativos */
     .records-section {
-      margin-top: 2.6rem;
+      margin-top: 2.4rem;
     }
 
     .records-header {
@@ -526,20 +635,15 @@
       backdrop-filter: blur(12px);
       border: 1px solid var(--card-border);
       border-radius: 16px;
-      padding: 1.25rem 1.4rem;
+      padding: 1.2rem 1.4rem;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 1rem;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .record-item:hover {
-      border-color: var(--accent);
     }
 
     .record-info h3 {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       color: var(--text-main);
       margin-bottom: 0.3rem;
       display: flex;
@@ -557,6 +661,26 @@
       font-weight: 600;
     }
 
+    .status-deleted {
+      font-size: 0.7rem;
+      padding: 0.16rem 0.55rem;
+      border-radius: 50px;
+      background: rgba(232, 124, 124, 0.18);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .status-active {
+      font-size: 0.7rem;
+      padding: 0.16rem 0.55rem;
+      border-radius: 50px;
+      background: rgba(127, 209, 174, 0.15);
+      border: 1px solid var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+
     .record-meta {
       font-size: 0.84rem;
       color: var(--text-muted);
@@ -564,9 +688,8 @@
     }
 
     .record-bio {
-      margin-top: 0.5rem;
+      margin-top: 0.45rem;
       font-size: 0.85rem;
-      color: var(--text-main);
       opacity: 0.88;
       font-style: italic;
     }
@@ -581,10 +704,9 @@
       border: 1px solid var(--card-border);
       color: var(--text-muted);
       cursor: pointer;
-      font-size: 0.85rem;
-      padding: 0.38rem 0.65rem;
+      font-size: 0.84rem;
+      padding: 0.36rem 0.62rem;
       border-radius: 8px;
-      transition: all 0.2s ease;
     }
 
     .btn-icon.edit:hover {
@@ -597,23 +719,78 @@
       border-color: var(--danger);
     }
 
+    /* Página Contatos */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .contact-box {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.2rem;
+    }
+
+    .contact-box span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-box strong {
+      font-size: 1rem;
+      color: var(--accent-light);
+      word-break: break-word;
+    }
+
+    /* Área do Desenvolvedor */
+    .dev-login {
+      max-width: 420px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .dev-login p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .dev-panel {
+      display: none;
+    }
+
+    .dev-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
     @media (max-width: 620px) {
       .form-grid { grid-template-columns: 1fr; }
-      .form-card { padding: 1.6rem 1.25rem; }
+      .form-card, .home-hero { padding: 1.6rem 1.25rem; }
       .corner-vine { width: 150px; height: 150px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Camada de Glitter (aparece no tema Rosa Pastel) -->
+  <!-- Glitter (tema Rosa) -->
   <div class="glitter-layer"></div>
 
-  <!-- Vinhas nos cantos (aparecem no tema Verde Botânico) -->
+  <!-- Vinhas nos cantos (tema Verde com vinhas) -->
   <svg class="corner-vine vine-top-left" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M-5 190 C 30 140, 45 95, 95 65 C 135 40, 175 30, 210 -5" stroke="#7fb08c" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
     <path d="M15 215 C 55 170, 90 130, 135 110 C 170 95, 195 65, 220 35" stroke="#98c9a3" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
-    <!-- Folhas -->
     <path d="M48 128 C 30 118, 25 98, 42 94 C 52 104, 52 118, 48 128 Z" fill="#98c9a3" opacity="0.75"/>
     <path d="M72 95 C 88 85, 102 95, 94 108 C 82 110, 74 102, 72 95 Z" fill="#7fb08c" opacity="0.8"/>
     <path d="M112 58 C 98 42, 105 24, 120 28 C 126 40, 120 50, 112 58 Z" fill="#b7e4c7" opacity="0.7"/>
@@ -634,188 +811,326 @@
   </svg>
 
   <div class="container">
-    <!-- Barra de Escolha de Tema -->
-    <nav class="theme-bar" aria-label="Escolha de tema visual">
-      <button type="button" class="theme-btn active" data-set-theme="dark">
-        <span class="dot" style="background: #d4b886;"></span> Escuro & Dourado
-      </button>
-      <button type="button" class="theme-btn" data-set-theme="botanical">
-        <span class="dot" style="background: #7fb08c;"></span> Verde & Vinhas
-      </button>
-      <button type="button" class="theme-btn" data-set-theme="pastel">
-        <span class="dot" style="background: #ff9ec4;"></span> Rosa Pastel & Glitter
-      </button>
-      <button type="button" class="theme-btn" data-set-theme="light">
-        <span class="dot" style="background: #f5f2eb; border: 1px solid #9c7a44;"></span> Claro & Moderno
-      </button>
-    </nav>
-
-    <header>
-      <span class="eyebrow">Formulário Oficial</span>
-      <h1>Cadastro de Membro</h1>
-      <p>Preencha os campos abaixo para registrar ou atualizar suas informações.</p>
-    </header>
-
-    <main class="form-card">
-      <!-- Aviso quando estiver editando um cadastro -->
-      <div class="edit-mode-bar" id="editModeBar">
-        <span>✎ <strong>Modo de Edição:</strong> Alterando ficha selecionada</span>
-        <button type="button" id="cancelEditBtn">Cancelar edição</button>
+    <!-- Barra Superior: Temas + Navegação -->
+    <div class="top-bar">
+      <div class="theme-bar" aria-label="Temas visuais">
+        <button type="button" class="theme-btn active" data-set-theme="dark-green">
+          <span class="dot" style="background: #22543d;"></span> Verde escuro
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="vines-green">
+          <span class="dot" style="background: #7fb08c;"></span> Verde com vinhas
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="pink">
+          <span class="dot" style="background: #ff9ec4;"></span> Rosa
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="light">
+          <span class="dot" style="background: #f5f2eb; border: 1px solid #9c7a44;"></span> Claro
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="dark">
+          <span class="dot" style="background: #1d2029; border: 1px solid #d4b886;"></span> Escuro
+        </button>
       </div>
 
-      <form id="cadastroForm" novalidate>
-        <div class="section-label">
-          Dados Essenciais
-          <span>* Campos obrigatórios</span>
+      <nav class="nav-pills" aria-label="Navegação do site">
+        <button type="button" class="nav-btn active" data-page="home">Início</button>
+        <button type="button" class="nav-btn" data-page="form">Formulário</button>
+        <button type="button" class="nav-btn" data-page="contacts">Contatos</button>
+        <button type="button" class="nav-btn" data-page="dev">Desenvolvedor</button>
+      </nav>
+    </div>
+
+    <!-- =========================================
+         1. PÁGINA INICIAL
+         ========================================= -->
+    <section class="page-section active" id="page-home">
+      <div class="home-hero">
+        <span class="eyebrow">IntelliSense Tech</span>
+        <h1>Bem-vindo ao Portal</h1>
+        <p>Escolha uma opção abaixo para preencher o formulário de cadastro ou consultar os canais de contato.</p>
+        <div class="home-buttons">
+          <button type="button" class="btn-main" onclick="irParaPagina('form')">Formulário</button>
+          <button type="button" class="btn-secondary" onclick="irParaPagina('contacts')">Contatos</button>
         </div>
-
-        <div class="form-grid">
-          <div class="field full-width" id="field-nome">
-            <label for="nome">
-              Nome Completo
-              <span class="badge-req">* Obrigatório</span>
-            </label>
-            <input type="text" id="nome" placeholder="Ex: Mariana Oliveira Santos" required />
-            <span class="error-msg">Por favor, informe seu nome completo.</span>
-          </div>
-
-          <div class="field" id="field-nascimento">
-            <label for="nascimento">
-              Data de Nascimento
-              <span class="badge-req">* Obrigatório</span>
-            </label>
-            <input type="date" id="nascimento" required />
-            <span class="error-msg">Selecione uma data de nascimento válida.</span>
-          </div>
-
-          <div class="field" id="field-email">
-            <label for="email">
-              E-mail
-              <span class="badge-req">* Obrigatório</span>
-            </label>
-            <input type="email" id="email" placeholder="voce@exemplo.com" required />
-            <span class="error-msg">Digite um endereço de e-mail válido.</span>
-          </div>
-
-          <div class="field full-width" id="field-perfil">
-            <label for="perfil">
-              Categoria / Área de Interesse
-              <span class="badge-req">* Obrigatório</span>
-            </label>
-            <select id="perfil" required>
-              <option value="">Selecione uma opção...</option>
-              <option value="Estudante">Estudante</option>
-              <option value="Desenvolvedor(a) / Tecnologia">Desenvolvedor(a) / Tecnologia</option>
-              <option value="Design & Artes">Design & Artes</option>
-              <option value="Outro">Outro</option>
-            </select>
-            <span class="error-msg">Escolha uma categoria para continuar.</span>
-          </div>
-
-          <!-- CAMPO CONDICIONAL 1: Aparece se escolher "Estudante" -->
-          <div class="field conditional-box" id="cond-estudante">
-            <label for="curso">
-              Escola / Faculdade e Série ou Curso
-              <span class="badge-req">* Obrigatório para Estudante</span>
-            </label>
-            <input type="text" id="curso" placeholder="Ex: 3º Ano do Ensino Médio / Ciência da Computação" />
-            <span class="error-msg">Informe seu curso ou série.</span>
-          </div>
-
-          <!-- CAMPO CONDICIONAL 2: Aparece se escolher "Tecnologia" -->
-          <div class="field conditional-box" id="cond-tech">
-            <label for="stack">
-              Linguagem ou Área Favorita
-              <span class="badge-opt">Condicional (Opcional)</span>
-            </label>
-            <input type="text" id="stack" placeholder="Ex: HTML, CSS, JavaScript, Python..." />
-          </div>
-
-          <!-- CAMPO CONDICIONAL 3: Aparece se escolher "Outro" -->
-          <div class="field conditional-box" id="cond-outro">
-            <label for="outroPerfil">
-              Qual é a sua área?
-              <span class="badge-req">* Obrigatório ao selecionar Outro</span>
-            </label>
-            <input type="text" id="outroPerfil" placeholder="Descreva sua área de atuação..." />
-            <span class="error-msg">Por favor, especifique sua área.</span>
-          </div>
-        </div>
-
-        <div class="section-label">
-          Informações Complementares
-          <span>Preenchimento opcional</span>
-        </div>
-
-        <div class="form-grid">
-          <div class="field">
-            <label for="telefone">
-              Telefone / WhatsApp
-              <span class="badge-opt">Opcional</span>
-            </label>
-            <input type="tel" id="telefone" placeholder="(00) 90000-0000" />
-          </div>
-
-          <div class="field">
-            <label for="cidade">
-              Cidade / Estado
-              <span class="badge-opt">Opcional</span>
-            </label>
-            <input type="text" id="cidade" placeholder="Ex: Teresina - PI" />
-          </div>
-
-          <div class="field full-width">
-            <label for="observacoes">
-              Sobre você ou observações
-              <span class="badge-opt">Opcional</span>
-            </label>
-            <textarea id="observacoes" placeholder="Escreva alguma informação adicional, hobby ou recado..."></textarea>
-          </div>
-        </div>
-
-        <div class="checkbox-row">
-          <input type="checkbox" id="termos" required />
-          <label for="termos">Confirmo que as informações preenchidas acima são verdadeiras. <strong style="color: var(--accent);">*</strong></label>
-        </div>
-
-        <div class="actions">
-          <button type="submit" class="btn-submit" id="submitBtn">Concluir Cadastro</button>
-          <button type="button" class="btn-clear" id="btnLimpar">Limpar Campos</button>
-        </div>
-
-        <div class="success-banner" id="successBanner"></div>
-      </form>
-    </main>
-
-    <!-- Lista de Cadastros -->
-    <section class="records-section" id="recordsSection" style="display: none;">
-      <div class="records-header">
-        <h2>Cadastros Registrados (<span id="countRecords">0</span>)</h2>
       </div>
-      <div class="records-list" id="recordsList"></div>
+    </section>
+
+    <!-- =========================================
+         2. PÁGINA FORMULÁRIO
+         ========================================= -->
+    <section class="page-section" id="page-form">
+      <div class="page-header">
+        <span class="eyebrow">Cadastro</span>
+        <h1>Formulário de Registro</h1>
+        <p>Preencha os campos obrigatórios e opcionais para salvar sua ficha.</p>
+      </div>
+
+      <div class="form-card">
+        <div class="edit-mode-bar" id="editModeBar">
+          <span>✎ <strong>Modo de Edição:</strong> Alterando ficha selecionada</span>
+          <button type="button" id="cancelEditBtn">Cancelar edição</button>
+        </div>
+
+        <form id="cadastroForm" novalidate>
+          <div class="section-label">
+            Dados Essenciais
+            <span>* Campos obrigatórios</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field full-width" id="field-nome">
+              <label for="nome">
+                Nome Completo
+                <span class="badge-req">* Obrigatório</span>
+              </label>
+              <input type="text" id="nome" placeholder="Digite o nome completo" required />
+              <span class="error-msg">Por favor, informe o nome completo.</span>
+            </div>
+
+            <div class="field" id="field-nascimento">
+              <label for="nascimento">
+                Data de Nascimento
+                <span class="badge-req">* Obrigatório</span>
+              </label>
+              <input type="date" id="nascimento" required />
+              <span class="error-msg">Selecione uma data de nascimento válida.</span>
+            </div>
+
+            <div class="field" id="field-email">
+              <label for="email">
+                E-mail
+                <span class="badge-req">* Obrigatório</span>
+              </label>
+              <input type="email" id="email" placeholder="seuemail@exemplo.com" required />
+              <span class="error-msg">Digite um endereço de e-mail válido.</span>
+            </div>
+
+            <div class="field full-width" id="field-perfil">
+              <label for="perfil">
+                Categoria
+                <span class="badge-req">* Obrigatório</span>
+              </label>
+              <select id="perfil" required>
+                <option value="">Selecione uma opção...</option>
+                <option value="Estudante">Estudante</option>
+                <option value="Tecnologia">Tecnologia</option>
+                <option value="Professor">Professor</option>
+                <option value="Outro">Outro</option>
+              </select>
+              <span class="error-msg">Escolha uma categoria para continuar.</span>
+            </div>
+
+            <!-- Condicional: Estudante -->
+            <div class="field conditional-box" id="cond-estudante">
+              <label for="curso">
+                Instituição / Curso ou Série
+                <span class="badge-req">* Obrigatório para Estudante</span>
+              </label>
+              <input type="text" id="curso" placeholder="Informe o curso, série ou instituição" />
+              <span class="error-msg">Informe o curso ou série.</span>
+            </div>
+
+            <!-- Condicional: Tecnologia -->
+            <div class="field conditional-box" id="cond-tech">
+              <label for="stack">
+                Área ou Linguagem de Interesse
+                <span class="badge-opt">Condicional (Opcional)</span>
+              </label>
+              <input type="text" id="stack" placeholder="Informe a área ou linguagem" />
+            </div>
+
+            <!-- Condicional: Professor -->
+            <div class="field conditional-box" id="cond-professor">
+              <label for="disciplina">
+                Disciplina / Área de Ensino
+                <span class="badge-req">* Obrigatório para Professor</span>
+              </label>
+              <input type="text" id="disciplina" placeholder="Informe a disciplina lecionada" />
+              <span class="error-msg">Informe a disciplina.</span>
+            </div>
+
+            <!-- Condicional: Outro -->
+            <div class="field conditional-box" id="cond-outro">
+              <label for="outroPerfil">
+                Especifique a Categoria
+                <span class="badge-req">* Obrigatório ao selecionar Outro</span>
+              </label>
+              <input type="text" id="outroPerfil" placeholder="Descreva a categoria" />
+              <span class="error-msg">Por favor, especifique a categoria.</span>
+            </div>
+          </div>
+
+          <div class="section-label">
+            Informações Complementares
+            <span>Preenchimento opcional</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="telefone">
+                Telefone / WhatsApp
+                <span class="badge-opt">Opcional</span>
+              </label>
+              <input type="tel" id="telefone" placeholder="(00) 00000-0000" />
+            </div>
+
+            <div class="field">
+              <label for="cidade">
+                Cidade / Estado
+                <span class="badge-opt">Opcional</span>
+              </label>
+              <input type="text" id="cidade" placeholder="Cidade - UF" />
+            </div>
+
+            <div class="field full-width">
+              <label for="observacoes">
+                Observações
+                <span class="badge-opt">Opcional</span>
+              </label>
+              <textarea id="observacoes" placeholder="Informações adicionais..."></textarea>
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="termos" required />
+            <label for="termos">Confirmo que as informações preenchidas são verdadeiras. <strong style="color: var(--accent);">*</strong></label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-submit" id="submitBtn">Concluir Cadastro</button>
+            <button type="button" class="btn-clear" id="btnLimpar">Limpar Campos</button>
+          </div>
+
+          <div class="success-banner" id="successBanner"></div>
+        </form>
+      </div>
+
+      <!-- Cadastros Ativos -->
+      <div class="records-section" id="recordsSection" style="display: none;">
+        <div class="records-header">
+          <h2>Cadastros Salvos (<span id="countRecords">0</span>)</h2>
+        </div>
+        <div class="records-list" id="recordsList"></div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         3. PÁGINA CONTATOS
+         ========================================= -->
+    <section class="page-section" id="page-contacts">
+      <div class="page-header">
+        <span class="eyebrow">Atendimento</span>
+        <h1>Contatos</h1>
+        <p>Informações oficiais para falar com a equipe.</p>
+      </div>
+
+      <div class="form-card">
+        <div class="section-label">
+          IntelliSense Tech
+          <span>Contato Oficial</span>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <span>Empresa</span>
+            <strong>IntelliSense Tech</strong>
+          </div>
+          <div class="contact-box">
+            <span>Contato (Gerente)</span>
+            <strong>Yumeko da Silva Campos</strong>
+          </div>
+          <div class="contact-box">
+            <span>Telefone</span>
+            <strong>(86) 4002-8922</strong>
+          </div>
+          <div class="contact-box">
+            <span>WhatsApp</span>
+            <strong>(86) 98540-0666</strong>
+          </div>
+          <div class="contact-box" style="grid-column: 1 / -1;">
+            <span>E-mail</span>
+            <strong>contato@IntelliSense.com.br</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         4. ABA DESENVOLVEDOR (SENHA: 123)
+         ========================================= -->
+    <section class="page-section" id="page-dev">
+      <div class="page-header">
+        <span class="eyebrow">Área Restrita</span>
+        <h1>Desenvolvedor</h1>
+        <p>Histórico completo de registros realizados no sistema.</p>
+      </div>
+
+      <div class="form-card dev-login" id="devLoginBox">
+        <div class="section-label">
+          Acesso Restrito
+          <span>Senha</span>
+        </div>
+        <p>Digite a senha de desenvolvedor para acessar o histórico de registros.</p>
+        <div class="field" id="field-dev-pass" style="margin-bottom: 1rem; text-align: left;">
+          <label for="devPassword">Senha</label>
+          <input type="password" id="devPassword" placeholder="Digite a senha" />
+          <span class="error-msg">Senha incorreta.</span>
+        </div>
+        <button type="button" class="btn-submit" id="devLoginBtn" style="width: 100%;">Entrar</button>
+      </div>
+
+      <div class="dev-panel" id="devPanel">
+        <div class="form-card">
+          <div class="dev-topbar">
+            <h2 style="font-family: var(--font-display); font-size: 1.7rem; color: var(--accent-light);">
+              Histórico de Registros (<span id="countHistory">0</span>)
+            </h2>
+            <button type="button" class="btn-clear" id="devLogoutBtn" style="padding: 0.5rem 1rem;">Sair</button>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 1.2rem;">
+            Todos os cadastros enviados ficam registrados aqui, mesmo que sejam removidos da lista do formulário.
+          </p>
+          <div class="records-list" id="historyList"></div>
+        </div>
+      </div>
     </section>
   </div>
 
   <script>
-    const STORAGE_KEY = 'portal_cadastros_v2';
-    const THEME_KEY = 'portal_tema_v1';
+    const ACTIVE_KEY = 'portal_cadastros_ativos_v3';
+    const HISTORY_KEY = 'portal_cadastros_historico_v3';
+    const THEME_KEY = 'portal_tema_v3';
+    const DEV_PASS = '123';
 
-    const form = document.getElementById('cadastroForm');
-    const perfilSelect = document.getElementById('perfil');
-    const submitBtn = document.getElementById('submitBtn');
-    const editModeBar = document.getElementById('editModeBar');
-    const cancelEditBtn = document.getElementById('cancelEditBtn');
-    const successBanner = document.getElementById('successBanner');
-    const recordsSection = document.getElementById('recordsSection');
-    const recordsList = document.getElementById('recordsList');
-    const countRecords = document.getElementById('countRecords');
-    const btnLimpar = document.getElementById('btnLimpar');
-
-    let cadastros = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    let cadastrosAtivos = JSON.parse(localStorage.getItem(ACTIVE_KEY)) || [];
+    let historicoRegistros = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
     let editIndex = null;
+    let devAutenticado = false;
 
     /* =========================================
-       TROCA DE TEMAS VISUAIS
+       NAVEGAÇÃO ENTRE TELAS
+       ========================================= */
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const pageSections = document.querySelectorAll('.page-section');
+
+    function irParaPagina(pageName) {
+      pageSections.forEach(sec => sec.classList.remove('active'));
+      navButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.page === pageName));
+
+      const target = document.getElementById(`page-${pageName}`);
+      if (target) target.classList.add('active');
+
+      if (pageName === 'dev') {
+        atualizarVisaoDev();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => irParaPagina(btn.dataset.page));
+    });
+
+    /* =========================================
+       TEMAS VISUAIS
        ========================================= */
     const themeButtons = document.querySelectorAll('.theme-btn');
 
@@ -837,22 +1152,35 @@
     /* =========================================
        CAMPOS CONDICIONAIS
        ========================================= */
+    const perfilSelect = document.getElementById('perfil');
     const condEstudante = document.getElementById('cond-estudante');
     const condTech = document.getElementById('cond-tech');
+    const condProfessor = document.getElementById('cond-professor');
     const condOutro = document.getElementById('cond-outro');
 
     function atualizarCamposCondicionais() {
       const valor = perfilSelect.value;
       condEstudante.classList.toggle('visible', valor === 'Estudante');
-      condTech.classList.toggle('visible', valor === 'Desenvolvedor(a) / Tecnologia');
+      condTech.classList.toggle('visible', valor === 'Tecnologia');
+      condProfessor.classList.toggle('visible', valor === 'Professor');
       condOutro.classList.toggle('visible', valor === 'Outro');
     }
 
     perfilSelect.addEventListener('change', atualizarCamposCondicionais);
 
     /* =========================================
-       VALIDAÇÃO E SALVAMENTO
+       FORMULÁRIO, EDIÇÃO E HISTÓRICO
        ========================================= */
+    const form = document.getElementById('cadastroForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const editModeBar = document.getElementById('editModeBar');
+    const cancelEditBtn = document.getElementById('cancelEditBtn');
+    const successBanner = document.getElementById('successBanner');
+    const recordsSection = document.getElementById('recordsSection');
+    const recordsList = document.getElementById('recordsList');
+    const countRecords = document.getElementById('countRecords');
+    const btnLimpar = document.getElementById('btnLimpar');
+
     function formatarDataBR(isoDate) {
       if (!isoDate) return '';
       const [ano, mes, dia] = isoDate.split('-');
@@ -868,16 +1196,14 @@
       const perfil = perfilSelect.value;
       const termos = document.getElementById('termos');
 
-      // Nome
       const fNome = document.getElementById('field-nome');
-      if (nome.value.trim().length < 3) {
+      if (nome.value.trim().length < 2) {
         fNome.classList.add('error');
         valido = false;
       } else {
         fNome.classList.remove('error');
       }
 
-      // Data
       const fNasc = document.getElementById('field-nascimento');
       if (!nascimento.value) {
         fNasc.classList.add('error');
@@ -886,7 +1212,6 @@
         fNasc.classList.remove('error');
       }
 
-      // Email
       const fEmail = document.getElementById('field-email');
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email.value.trim())) {
@@ -896,7 +1221,6 @@
         fEmail.classList.remove('error');
       }
 
-      // Perfil
       const fPerfil = document.getElementById('field-perfil');
       if (!perfil) {
         fPerfil.classList.add('error');
@@ -905,13 +1229,20 @@
         fPerfil.classList.remove('error');
       }
 
-      // Validação dos campos condicionais obrigatórios
       const curso = document.getElementById('curso');
       if (perfil === 'Estudante' && curso.value.trim().length < 2) {
         condEstudante.classList.add('error');
         valido = false;
       } else {
         condEstudante.classList.remove('error');
+      }
+
+      const disciplina = document.getElementById('disciplina');
+      if (perfil === 'Professor' && disciplina.value.trim().length < 2) {
+        condProfessor.classList.add('error');
+        valido = false;
+      } else {
+        condProfessor.classList.remove('error');
       }
 
       const outroPerfil = document.getElementById('outroPerfil');
@@ -923,7 +1254,7 @@
       }
 
       if (!termos.checked) {
-        alert('Por favor, marque a caixa de confirmação antes de salvar.');
+        alert('Marque a caixa de confirmação antes de enviar.');
         valido = false;
       }
 
@@ -943,7 +1274,7 @@
     btnLimpar.addEventListener('click', sairModoEdicao);
 
     function editarCadastro(index) {
-      const item = cadastros[index];
+      const item = cadastrosAtivos[index];
       editIndex = index;
 
       document.getElementById('nome').value = item.nome;
@@ -955,6 +1286,7 @@
 
       document.getElementById('curso').value = item.curso || '';
       document.getElementById('stack').value = item.stack || '';
+      document.getElementById('disciplina').value = item.disciplina || '';
       document.getElementById('outroPerfil').value = item.outroPerfil || '';
       document.getElementById('telefone').value = item.telefone || '';
       document.getElementById('cidade').value = item.cidade || '';
@@ -969,41 +1301,52 @@
     function removerCadastro(index) {
       if (confirm('Deseja remover este cadastro?')) {
         if (editIndex === index) sairModoEdicao();
-        cadastros.splice(index, 1);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cadastros));
+        const removido = cadastrosAtivos[index];
+
+        // Marca como removido no histórico permanente
+        historicoRegistros.unshift({
+          ...removido,
+          acao: 'Removido',
+          registradoEm: new Date().toLocaleString('pt-BR')
+        });
+
+        cadastrosAtivos.splice(index, 1);
+        localStorage.setItem(ACTIVE_KEY, JSON.stringify(cadastrosAtivos));
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(historicoRegistros));
+
         renderizarCadastros();
+        if (devAutenticado) renderizarHistorico();
       }
     }
 
+    function montarDetalhesExtras(item) {
+      let detalhe = '';
+      if (item.perfil === 'Estudante' && item.curso) detalhe = `Curso/Série: ${item.curso}`;
+      else if (item.perfil === 'Tecnologia' && item.stack) detalhe = `Área/Linguagem: ${item.stack}`;
+      else if (item.perfil === 'Professor' && item.disciplina) detalhe = `Disciplina: ${item.disciplina}`;
+      else if (item.perfil === 'Outro' && item.outroPerfil) detalhe = `Categoria: ${item.outroPerfil}`;
+
+      return [
+        detalhe,
+        item.telefone ? `Telefone: ${item.telefone}` : '',
+        item.cidade ? `Cidade: ${item.cidade}` : ''
+      ].filter(Boolean).join(' • ');
+    }
+
     function renderizarCadastros() {
-      if (cadastros.length === 0) {
+      if (cadastrosAtivos.length === 0) {
         recordsSection.style.display = 'none';
         return;
       }
 
       recordsSection.style.display = 'block';
-      countRecords.textContent = cadastros.length;
+      countRecords.textContent = cadastrosAtivos.length;
       recordsList.innerHTML = '';
 
-      cadastros.forEach((item, index) => {
+      cadastrosAtivos.forEach((item, index) => {
         const div = document.createElement('div');
         div.className = 'record-item';
-
-        // Detalhe condicional para exibir na ficha
-        let detalheCondicional = '';
-        if (item.perfil === 'Estudante' && item.curso) {
-          detalheCondicional = `🎓 ${item.curso}`;
-        } else if (item.perfil === 'Desenvolvedor(a) / Tecnologia' && item.stack) {
-          detalheCondicional = `💻 ${item.stack}`;
-        } else if (item.perfil === 'Outro' && item.outroPerfil) {
-          detalheCondicional = `✦ ${item.outroPerfil}`;
-        }
-
-        const extras = [
-          detalheCondicional,
-          item.telefone ? `📞 ${item.telefone}` : '',
-          item.cidade ? `📍 ${item.cidade}` : ''
-        ].filter(Boolean).join(' • ');
+        const extras = montarDetalhesExtras(item);
 
         div.innerHTML = `
           <div class="record-info">
@@ -1019,17 +1362,56 @@
             ${item.observacoes ? `<div class="record-bio">"${escapeHtml(item.observacoes)}"</div>` : ''}
           </div>
           <div class="record-actions">
-            <button type="button" class="btn-icon edit" title="Editar cadastro" onclick="editarCadastro(${index})">✎ Editar</button>
-            <button type="button" class="btn-icon remove" title="Remover cadastro" onclick="removerCadastro(${index})">✕</button>
+            <button type="button" class="btn-icon edit" onclick="editarCadastro(${index})">✎ Editar</button>
+            <button type="button" class="btn-icon remove" onclick="removerCadastro(${index})">✕</button>
           </div>
         `;
         recordsList.appendChild(div);
       });
     }
 
+    function renderizarHistorico() {
+      const countHistory = document.getElementById('countHistory');
+      const historyList = document.getElementById('historyList');
+      countHistory.textContent = historicoRegistros.length;
+
+      if (historicoRegistros.length === 0) {
+        historyList.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">Nenhum registro no histórico ainda.</p>`;
+        return;
+      }
+
+      historyList.innerHTML = '';
+      historicoRegistros.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'record-item';
+        const extras = montarDetalhesExtras(item);
+        const badgeStatus = item.acao === 'Removido'
+          ? `<span class="status-deleted">Removido</span>`
+          : `<span class="status-active">${escapeHtml(item.acao || 'Cadastrado')}</span>`;
+
+        div.innerHTML = `
+          <div class="record-info">
+            <h3>
+              ${escapeHtml(item.nome)}
+              <span class="record-badge">${escapeHtml(item.perfil)}</span>
+              ${badgeStatus}
+            </h3>
+            <div class="record-meta">
+              <strong>Nascimento:</strong> ${formatarDataBR(item.nascimento)} &nbsp;|&nbsp;
+              <strong>E-mail:</strong> ${escapeHtml(item.email)}
+              ${extras ? `<br>${escapeHtml(extras)}` : ''}
+              ${item.registradoEm ? `<br><small>Data/Hora: ${escapeHtml(item.registradoEm)}</small>` : ''}
+            </div>
+            ${item.observacoes ? `<div class="record-bio">"${escapeHtml(item.observacoes)}"</div>` : ''}
+          </div>
+        `;
+        historyList.appendChild(div);
+      });
+    }
+
     function escapeHtml(text) {
       const div = document.createElement('div');
-      div.textContent = text;
+      div.textContent = text || '';
       return div.innerHTML;
     }
 
@@ -1039,35 +1421,84 @@
 
       const perfil = perfilSelect.value;
 
-      const dadosCadastro = {
+      const dados = {
         nome: document.getElementById('nome').value.trim(),
         nascimento: document.getElementById('nascimento').value,
         email: document.getElementById('email').value.trim(),
         perfil,
         curso: perfil === 'Estudante' ? document.getElementById('curso').value.trim() : '',
-        stack: perfil === 'Desenvolvedor(a) / Tecnologia' ? document.getElementById('stack').value.trim() : '',
+        stack: perfil === 'Tecnologia' ? document.getElementById('stack').value.trim() : '',
+        disciplina: perfil === 'Professor' ? document.getElementById('disciplina').value.trim() : '',
         outroPerfil: perfil === 'Outro' ? document.getElementById('outroPerfil').value.trim() : '',
         telefone: document.getElementById('telefone').value.trim(),
         cidade: document.getElementById('cidade').value.trim(),
         observacoes: document.getElementById('observacoes').value.trim()
       };
 
+      const agora = new Date().toLocaleString('pt-BR');
+
       if (editIndex !== null) {
-        cadastros[editIndex] = dadosCadastro;
-        successBanner.innerHTML = '✦ <strong>Alterações salvas com sucesso!</strong> A ficha foi atualizada.';
+        cadastrosAtivos[editIndex] = dados;
+        historicoRegistros.unshift({ ...dados, acao: 'Editado', registradoEm: agora });
+        successBanner.innerHTML = '✦ <strong>Cadastro atualizado com sucesso!</strong>';
       } else {
-        cadastros.unshift(dadosCadastro);
-        successBanner.innerHTML = '✦ <strong>Cadastro realizado com sucesso!</strong> A ficha foi registrada abaixo.';
+        cadastrosAtivos.unshift(dados);
+        historicoRegistros.unshift({ ...dados, acao: 'Cadastrado', registradoEm: agora });
+        successBanner.innerHTML = '✦ <strong>Cadastro concluído com sucesso!</strong>';
       }
 
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cadastros));
+      localStorage.setItem(ACTIVE_KEY, JSON.stringify(cadastrosAtivos));
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(historicoRegistros));
+
       sairModoEdicao();
       renderizarCadastros();
+      if (devAutenticado) renderizarHistorico();
 
       successBanner.style.display = 'block';
       setTimeout(() => {
         successBanner.style.display = 'none';
-      }, 4500);
+      }, 4000);
+    });
+
+    /* =========================================
+       LOGIN DA ABA DESENVOLVEDOR
+       ========================================= */
+    const devLoginBox = document.getElementById('devLoginBox');
+    const devPanel = document.getElementById('devPanel');
+    const devPassword = document.getElementById('devPassword');
+    const devLoginBtn = document.getElementById('devLoginBtn');
+    const devLogoutBtn = document.getElementById('devLogoutBtn');
+    const fieldDevPass = document.getElementById('field-dev-pass');
+
+    function atualizarVisaoDev() {
+      if (devAutenticado) {
+        devLoginBox.style.display = 'none';
+        devPanel.style.display = 'block';
+        renderizarHistorico();
+      } else {
+        devLoginBox.style.display = 'block';
+        devPanel.style.display = 'none';
+      }
+    }
+
+    devLoginBtn.addEventListener('click', () => {
+      if (devPassword.value === DEV_PASS) {
+        fieldDevPass.classList.remove('error');
+        devPassword.value = '';
+        devAutenticado = true;
+        atualizarVisaoDev();
+      } else {
+        fieldDevPass.classList.add('error');
+      }
+    });
+
+    devPassword.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') devLoginBtn.click();
+    });
+
+    devLogoutBtn.addEventListener('click', () => {
+      devAutenticado = false;
+      atualizarVisaoDev();
     });
 
     renderizarCadastros();
